@@ -46,6 +46,8 @@ Each (locale, namespace) is an **entry**: the bundle, its `ETag` and when it was
 2. With no entry, the bundle is fetched; `load` rejects with a `TranslifyError` when that fails.
 3. Revalidation answers `304` (nothing changed, the bundle keeps its identity) or `200` (new bundle, stored, listeners fire).
 
+A bundle may contain text from the locale's fallbacks: the project's Locales page sets them, the delivery API applies them, and the client needs no configuration.
+
 When a background revalidation fails, `load` has already resolved, so the failure goes to `onError` and the entry is handled by kind:
 
 - **Transient** (`NETWORK`, `RATE_LIMITED`, `SERVER`): the entry stays in memory and storage. The app keeps working through an outage.
